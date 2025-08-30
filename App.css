@@ -1,0 +1,241 @@
+/* App.css - basic styles with blur background and sidebar styles */
+body, html, #root {
+  margin: 0; padding: 0; height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #9be2e8, #a5f3fc);
+  background-size: cover;
+  backdrop-filter: blur(12px);
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  color: #333;
+  padding: 20px;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.sidebar.open {
+  width: 250px;
+}
+
+.sidebar:not(.open) {
+  width: 55px;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: -20px;
+  background: #fff;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 0 8px #999;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  font-weight: bold;
+}
+
+.sidebar h3 {
+  margin-top: 40px;
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  margin-bottom: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar nav a:hover {
+  color: #007acc;
+}
+
+.logout-btn {
+  margin-top: auto;
+  padding: 8px 12px;
+  background: #ff5c5c;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 25px 40px;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(20px);
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.sidebar-open {
+  margin-left: 0;
+}
+
+h1 {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Login styles */
+.login-container {
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2 {
+  margin-bottom: 25px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container input {
+  padding: 12px 10px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+.login-container button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007acc;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-container button:hover {
+  background-color: #005ea3;
+}
+
+.error-msg {
+  color: #ff4b4b;
+  font-weight: 600;
+  text-align: center;
+  margin-top: -15px;
+  margin-bottom: 20px;
+}
+
+.sample-cred {
+  font-size: 12px;
+  color: #444;
+  margin-top: 20px;
+}
+
+/* Dashboard sections */
+.dashboard {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dashboard section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px #ccc8;
+}
+
+.dashboard h2 {
+  margin-top: 0;
+}
+
+.user-list, .material-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.user-list li, .material-list li {
+  padding: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.user-list li button, .material-list li button {
+  background: #ff5c5c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.user-list li button:hover, .material-list li button:hover {
+  background: #d64343;
+}
+
+form input, form select, form button {
+  margin-right: 10px;
+}
+
+form button {
+  background: #007acc;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #005ea3;
+}
+
+.material-list li a {
+  color: #007acc;
+  margin-left: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.material-list li a:hover {
+  text-decoration: underline;
+}
